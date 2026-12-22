@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influency — good things are coming</title>
+<meta name="description" content="Influency reads your brand deals, counts the days until you're paid and shows what you keep. Join the beta.">
+<link rel="canonical" href="https://influency.tech/">
+<meta property="og:url" content="https://influency.tech/">
+<meta property="og:title" content="Influency — good things are coming">
+<meta property="og:description" content="Influency reads your brand deals, counts the days until you're paid and shows what you keep.">
+<meta name="theme-color" content="#3b2222">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233b2222'/%3E%3Crect x='26' y='17' width='6' height='30' fill='%23f3f0d8'/%3E%3Ccircle cx='39' cy='43.5' r='3.5' fill='%23c93b3b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Della+Respira&family=Google+Sans:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;
+--sand:#f3f0d8;--white:#fff;--ink:#282525;--mute:#674c4b;--stone:#d6ceca;
+--umber:#3b2222;--verm:#c93b3b;--soft:#d3aaa9;--legal:#b09592;
+--display:"Della Respira",Georgia,"Times New Roman",serif;--sans:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--g:clamp(20px,3.4vw,52px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2{font-weight:400;font-family:var(--display);text-transform:uppercase;margin:0}
+h2{font-size:clamp(32px,5.4vw,76px);line-height:1.04;letter-spacing:.04em;text-align:center;text-wrap:balance}
+.sub{max-width:36em;margin:20px auto 0;text-align:center;font-size:clamp(16px,1.4vw,19px);color:var(--mute);text-wrap:pretty}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:var(--umber);color:var(--sand)}
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px var(--g) 18px}
+.wm{font:400 25px/1.2 var(--display);letter-spacing:.2em;display:flex;align-items:baseline}
+.wm i{width:5px;height:5px;border-radius:50%;background:var(--verm)}
+.top p{margin:0;font-size:14px;text-align:right}
+.stage{position:relative}
+.face{height:100%;padding:0 var(--g) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3svh,40px)}
+h1{--f:min(11.9vw,20.6svh);font-size:var(--f);line-height:.98;padding-top:clamp(4px,1svh,16px)}
+.line{display:flex;justify-content:space-between}
+.word{display:contents}
+.word+.word>i:first-child{margin-left:.3em}
+.line i{font-style:normal}
+.cap{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--legal);margin:0 0 14px}
+.clauses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(32px,3.6vw,56px)}
+.clause{position:relative;cursor:pointer;min-height:clamp(168px,23svh,230px)}
+.clause button{all:unset;cursor:pointer;display:block;font:400 19px/1.25 var(--display);color:var(--sand);padding-top:12px;border-top:1px solid var(--mute);width:100%;box-sizing:border-box}
+.clause button:focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+.legal{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--legal);text-align:justify;hyphens:auto}
+.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plain{position:absolute;inset:0;z-index:1;background:var(--verm);box-shadow:0 0 0 100vmax var(--verm);color:var(--white);pointer-events:none;clip-path:inset(0 100% 100% 0);will-change:clip-path}
+.plain .cap{color:var(--white)}
+.plain .clause>*{visibility:hidden}
+.plain .clause .say{visibility:visible;clip-path:none;width:auto;height:auto;inset:0;overflow:visible;display:flex;align-items:center;margin:0;font:400 clamp(22px,2.05vw,33px)/1.16 var(--display);text-wrap:balance}
+.lens{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s}
+.lens::after{content:"";position:absolute;inset:8px;border:1px solid var(--white)}
+.sign{position:relative;z-index:3;border-top:1px solid var(--mute);padding:22px var(--g) 26px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px clamp(32px,5vw,80px);align-items:center}
+.hero .sign{background:var(--umber)}
+.pitch{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.45;text-wrap:pretty}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:end}
+fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
+fieldset label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+fieldset input{appearance:none;margin:0;width:20px;height:20px;border:1px solid currentColor;display:grid;place-items:center;cursor:pointer;color:inherit}
+fieldset input:checked::before{content:"";width:12px;height:12px;background:currentColor;clip-path:polygon(12% 0,50% 38%,88% 0,100% 12%,62% 50%,100% 88%,88% 100%,50% 62%,12% 100%,0 88%,38% 50%,0 12%)}
+.linewrap{display:flex;align-items:center;gap:12px;border-bottom:1px solid currentColor;height:52px}
+.linewrap svg{width:18px;height:18px;flex:none}
+input[type=email]{flex:1;height:100%;border:0;border-radius:0;background:none;color:inherit;font:400 clamp(21px,2vw,28px)/1 var(--display);padding:0;outline:0}
+input[type=email]::placeholder{color:currentColor;opacity:.72}
+.linewrap:focus-within{outline:2px solid currentColor;outline-offset:4px}
+:is(fieldset input,button,a,input[type=range]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.go{height:52px;padding:0 28px;border:0;border-radius:0;background:var(--sand);color:var(--ink);font:500 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.hero .go:hover{background:var(--verm);color:var(--white)}
+.msg{grid-column:1/-1;margin:0;font-size:14px;min-height:1.5em}
+.wait{padding:clamp(72px,11vw,150px) 0 0}
+.wait>div:first-child{padding:0 var(--g)}
+.days{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--stone);border-left:1px solid var(--stone);background:var(--sand)}
+.days li{height:clamp(62px,7.4vw,118px);border-right:1px solid var(--stone);border-bottom:1px solid var(--stone);padding:clamp(7px,.8vw,12px);font:400 clamp(15px,1.7vw,26px)/1 var(--display);color:var(--mute);transition:background .35s,color .35s,border-color .35s}
+.days .ev{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between}
+.ev b{font:500 clamp(14px,1.25vw,19px)/1.25 var(--sans);display:block}
+.days .on{background:var(--umber);color:var(--sand);border-color:var(--mute)}
+.days .on.inv{background:var(--white);color:var(--ink)}
+.days .on.soon{background:var(--soft);color:var(--umber)}
+.days .on.late{background:var(--verm);color:var(--white)}
+.days .on.paid{background:var(--ink);color:var(--white)}
+.keep{padding:clamp(80px,12vw,170px) 0 0}
+.keep>div:first-child{padding:0 var(--g)}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,64px);padding:clamp(32px,5vw,64px) var(--g) clamp(24px,3vw,40px)}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mute)}
+.ctl output{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat;cursor:grab;border-radius:0}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;background:var(--verm);border:0;border-radius:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;background:var(--verm);border:0;border-radius:0}
+.bar{display:flex;height:clamp(320px,46vh,500px)}
+.bar>div{position:relative;flex:var(--v) 1 0;min-width:min(170px,24vw);overflow:hidden;container-type:inline-size;padding:clamp(28px,3vw,48px) clamp(16px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;transition:flex-grow .3s}
+.bar>.zero{min-width:0;padding-inline:0;visibility:hidden}
+.bar span{font-size:clamp(14px,1.3vw,19px);line-height:1.3}
+.bar strong{font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;font-size:max(18px,min(44px,17cqi))}
+.mine{background:var(--umber);color:var(--white)}
+.mine::after{content:"";position:absolute;inset:12px;border:1px solid var(--white);pointer-events:none}
+.bar .mine{padding:clamp(28px,3vw,48px)}
+.bar .mine strong{font-size:min(148px,17.5cqi);letter-spacing:-.035em}
+.mgr{background:var(--stone);color:var(--ink)}
+.tax{background:var(--ink);color:var(--white)}
+.fine{margin:0;padding:16px var(--g) clamp(72px,10vw,140px);font-size:14px;color:var(--mute)}
+.end{background:var(--verm);color:var(--white);padding-top:clamp(72px,10vw,140px);overflow:hidden}
+.end form{max-width:820px;margin:clamp(28px,4vw,52px) auto 0;padding:0 var(--g)}
+.end .go{background:var(--white)}
+.end .go:hover{background:var(--umber);color:var(--white)}
+.fit i{font-style:normal}
+.end .fit{display:flex;justify-content:space-between;font:400 13.6vw/.86 var(--display);text-transform:uppercase;padding:clamp(56px,8vw,120px) var(--g) 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:clamp(20px,2.4vw,36px) var(--g) 28px;font-size:14px}
+@media(max-width:1020px){
+.clauses{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clause{min-height:0}
+.plain .clause .say{font-size:clamp(22px,3.3vw,31px)}
+.sign{grid-template-columns:minmax(0,1fr)}
+.days{grid-template-columns:repeat(9,minmax(0,1fr))}
+.days li{height:clamp(56px,9vw,92px)}
+}
+@media(max-width:640px){
+.top{padding-block:18px 10px}.wm{font-size:21px}.top p{font-size:13px}
+h1{--f:18.6vw;line-height:.94}
+.line{display:block}.word{display:flex;justify-content:space-between}.word+.word>i:first-child{margin-left:0}
+.clauses{grid-template-columns:minmax(0,1fr);gap:30px}
+.clause:nth-child(n+3){display:none}
+.cap{flex-direction:column;gap:0}
+.face{gap:18px}
+.legal{text-align:left}
+.plain .clause .say{font-size:27px}
+form{grid-template-columns:minmax(0,1fr)}.go{width:100%}
+.days{grid-template-columns:repeat(6,minmax(0,1fr))}.days li{height:54px}
+.days .full{grid-column:1/-1;height:76px}.days .ev:not(.full){height:auto}
+.ctl{grid-template-columns:minmax(0,1fr);gap:8px}
+.bar{flex-direction:column;height:560px}
+.bar>div{min-width:0;min-height:66px;width:100%}
+.bar>div:not(.mine){flex-direction:row;align-items:center;gap:12px}
+.bar strong{font-size:26px}
+.bar>.zero{min-height:0;padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+<header class="top">
+<div class="wm" role="img" aria-label="Influency">INFLUENCY<i></i></div>
+<p>Invite-only beta, 2027</p>
+</header>
+<div class="stage" id="stage">
+<div class="face" id="face">
+<h1 aria-label="Good things are coming."><span class="line" aria-hidden="true"><span class="word">GOOD</span><span class="word">THINGS</span></span><span class="line" aria-hidden="true"><span class="word">ARE</span><span class="word">COMING.</span></span></h1>
+<div>
+<p class="cap"><span>A sample brand contract</span><span id="hint">Point at a clause to read it in plain English</span></p>
+<div class="clauses">
+<div class="clause"><button type="button">1. Compensation</button>
+<p class="legal">In consideration of the Services, Brand shall remit to Talent a flat fee of nine thousand dollars ($9,000.00), less a commission of twenty percent (20%) payable to Talent's representative, which fee shall constitute full and complete remuneration.</p>
+<p class="say">The deal is $9,000. Your manager takes $1,800 of it.</p></div>
+<div class="clause"><button type="button">2. Payment</button>
+<p class="legal">Fees shall fall due and payable net sixty (60) days from Brand's receipt of a conforming invoice, provided always that the Deliverables have first been accepted by Brand in writing.</p>
+<p class="say">You're paid 60 days after you invoice, once they approve the post.</p></div>
+<div class="clause"><button type="button">3. Licence</button>
+<p class="legal">Talent hereby grants Brand a non-exclusive, worldwide, royalty-free licence to reproduce, adapt and publicly display the Content in any and all media for a period of six (6) months from first publication.</p>
+<p class="say">They can run your video as an ad, anywhere, for 6 months.</p></div>
+<div class="clause"><button type="button">4. Exclusivity</button>
+<p class="legal">During the Term and for ninety (90) days thereafter, Talent shall not render services to, or otherwise endorse, any product competitive with those of Brand within the skincare category.</p>
+<p class="say">No other skincare deals until 90 days after this one ends.</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="sign">
+<p class="pitch">Influency reads your brand deals, counts the days until you're paid and shows what you keep after commission and tax.</p>
+<form novalidate>
+<fieldset><legend class="sr">I am a</legend>
+<label><input type="radio" name="role" value="Creator" checked>I'm a creator</label>
+<label><input type="radio" name="role" value="Manager or agency">I manage creators</label></fieldset>
+<div class="linewrap"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.6"/></svg>
+<input name="email" type="email" autocomplete="email" aria-label="Email address" placeholder="Sign with your email"></div>
+<button class="go" type="submit">Join the beta</button>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+<main>
+<section class="wait">
+<div>
+<h2>This is what net 60 looks like</h2>
+<p class="sub">Influency counts every day for you, warns you a week before the money is due, and has a follow-up written the morning it's late.</p>
+</div>
+<ol class="days" id="days"></ol>
+</section>
+<section class="keep">
+<div>
+<h2>This is what you keep</h2>
+<p class="sub">Try it with a deal of your own.</p>
+</div>
+<div class="ctl">
+<div><label for="deal">The deal<output id="dealO">$9,000</output></label><input id="deal" type="range" min="500" max="50000" step="500" value="9000"></div>
+<div><label for="com">Manager's commission<output id="comO">20%</output></label><input id="com" type="range" min="0" max="30" step="1" value="20"></div>
+<div><label for="tx">Set aside for tax<output id="txO">30%</output></label><input id="tx" type="range" min="0" max="45" step="1" value="30"></div>
+</div>
+<div class="bar" id="bar">
+<div class="mine" style="--v:56"><span>Yours to keep</span><strong id="kV">$5,040.00</strong></div>
+<div class="tax" style="--v:24"><span>Set aside for tax</span><strong id="tV">$2,160.00</strong></div>
+<div class="mgr" style="--v:20"><span>Your manager</span><strong id="mV">$1,800.00</strong></div>
+</div>
+<p class="fine">Estimate only, not tax advice. Tax is worked out on what's left after commission.</p>
+</section>
+<section class="end">
+<h2>Sign here</h2>
+<form novalidate>
+<fieldset><legend class="sr">I am a</legend>
+<label><input type="radio" name="role" value="Creator" checked>I'm a creator</label>
+<label><input type="radio" name="role" value="Manager or agency">I manage creators</label></fieldset>
+<div class="linewrap"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.6"/></svg>
+<input name="email" type="email" autocomplete="email" aria-label="Email address" placeholder="Sign with your email"></div>
+<button class="go" type="submit">Join the beta</button>
+<p class="msg" role="status" aria-live="polite"></p>
+</form>
+<div class="fit" aria-hidden="true">INFLUENCY.</div>
+<footer class="foot"><span>© 2026 Influency</span><a href="mailto:hello@influency.tech">hello@influency.tech</a></footer>
+</section>
+</main>
+<script>
+{
+// SIGN-UPS. Paste a form endpoint here (for example from Formspree) to collect sign-ups in a list.
+// Left empty, the button opens the visitor's email app with a message to TO_ADDRESS.
+const FORM_ENDPOINT = "";
+const TO_ADDRESS = "hello@influency.tech";
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const letters = el => { el.innerHTML = [...el.textContent].map(c => `<i>${c}</i>`).join(""); };
+document.querySelectorAll(".word,.fit").forEach(letters);
+const hero = $("hero"), stage = $("stage"), face = $("face");
+if (matchMedia("(hover: none)").matches) $("hint").textContent = "Tap a clause to read it in plain English";
+const plain = face.cloneNode(true);
+plain.removeAttribute("id"); plain.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+plain.classList.add("plain"); plain.setAttribute("aria-hidden", "true"); plain.inert = true;
+const lens = document.createElement("div"); lens.className = "lens";
+stage.append(plain, lens);
+const clauses = [...face.querySelectorAll(".clause")];
+let cur = null, tgt = null, raf = 0, last = 0, speed = 9, active = 1, free = null, timer = 0;
+const box = () => stage.getBoundingClientRect();
+const clauseRect = i => {
+const s = box(), r = clauses[i].getBoundingClientRect(), p = Math.min(24, r.left - s.left - 3);
+return { x: r.left - s.left - p, y: r.top - s.top - 14, w: r.width + p * 2, h: r.height + 28 };
+};
+const paint = () => {
+const W = stage.clientWidth, H = stage.clientHeight, { x, y, w, h } = cur;
+plain.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px)`;
+lens.style.transform = `translate(${x}px,${y}px)`; lens.style.width = w + "px"; lens.style.height = h + "px";
+};
+const tick = t => {
+const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+const k = 1 - Math.exp(-dt * speed); let d = 0;
+for (const a of ["x", "y", "w", "h"]) { const e = tgt[a] - cur[a]; cur[a] += e * k; d = Math.max(d, Math.abs(e)); }
+if (d < .4) { cur = { ...tgt }; paint(); raf = 0; return; }
+paint(); raf = requestAnimationFrame(tick);
+};
+const move = r => { tgt = r; if (still || !cur) { cur = { ...r }; paint(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+const show = i => { free = null; active = i; move(clauseRect(i)); };
+const shown = () => clauses.map((c, i) => i).filter(i => clauses[i].offsetParent);
+let hops = 0;
+const tour = () => {
+clearInterval(timer); if (still) return;
+timer = setInterval(() => {
+if (document.hidden) return;
+const v = shown(); speed = 6; show(v[(v.indexOf(active) + 1) % v.length]);
+if (++hops >= 7) clearInterval(timer);
+}, 3400);
+};
+stage.addEventListener("pointermove", e => {
+if (e.pointerType !== "mouse" || !cur) return;
+clearInterval(timer); speed = 12;
+const c = e.target.closest(".clause");
+if (c) { const i = clauses.indexOf(c); if (i !== active || free) show(i); return; }
+const s = box(), w = Math.min(380, s.width * .34), h = w * .62;
+free = { x: clamp(e.clientX - s.left - w / 2, 0, s.width - w), y: clamp(e.clientY - s.top - h / 2, 0, s.height - h), w, h };
+move(free);
+});
+stage.addEventListener("pointerleave", () => { if (free) { speed = 7; show(active); } });
+clauses.forEach((c, i) => {
+c.addEventListener("click", () => { clearInterval(timer); speed = 9; show(i); });
+c.querySelector("button").addEventListener("focus", () => { clearInterval(timer); speed = 9; show(i); });
+});
+const heroResize = new ResizeObserver(() => { if (cur && !free) { if (!clauses[active].offsetParent) active = 1; cur = clauseRect(active); tgt = { ...cur }; paint(); } });
+const open = () => {
+lens.style.opacity = 1;
+if (still) { cur = clauseRect(1); tgt = cur; paint(); heroResize.observe(stage); return; }
+const s = box(), r = hero.getBoundingClientRect();
+cur = { x: r.left - s.left - 12, y: r.top - s.top - 12, w: r.width + 24, h: r.height + 24 }; tgt = { ...cur }; paint();
+setTimeout(() => { speed = 4.2; show(1); heroResize.observe(stage); tour(); }, 1100);
+};
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(open, open);
+const ev = {
+1: ["inv full", "Invoice sent, $9,000.00"], 53: ["soon", "Due in a week"],
+61: ["late", "Overdue. Follow-up ready"], 64: ["paid full", "Paid, $9,000.00"]
+};
+$("days").innerHTML = Array.from({ length: 64 }, (_, i) => {
+const d = i + 1, e = ev[d];
+return e ? `<li class="ev ${e[0]}">${d}<b>${e[1]}</b></li>` : `<li${d > 60 ? ' class="late"' : ""}>${d}</li>`;
+}).join("");
+const days = [...$("days").children];
+let lit = 0;
+const fill = () => {
+const r = $("days").getBoundingClientRect(), vh = innerHeight;
+const p = still ? 1 : clamp((vh * .82 - r.top) / (r.height * .92), 0, 1), n = Math.round(p * 64);
+if (n !== lit) { days.forEach((el, i) => el.classList.toggle("on", i < n)); lit = n; }
+};
+let queued = false;
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fill(); }); } }, { passive: true });
+addEventListener("resize", fill); fill();
+const usd = n => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const calc = () => {
+const d = +$("deal").value, c = +$("com").value, t = +$("tx").value;
+const m = d * c / 100, x = (d - m) * t / 100, k = d - m - x;
+$("dealO").textContent = "$" + d.toLocaleString("en-US"); $("comO").textContent = c + "%"; $("txO").textContent = t + "%";
+[["kV", k], ["tV", x], ["mV", m]].forEach(([id, v]) => {
+$(id).textContent = usd(v); const p = $(id).parentNode;
+p.style.setProperty("--v", v / d * 100); p.classList.toggle("zero", v === 0);
+});
+};
+["deal", "com", "tx"].forEach(id => $(id).addEventListener("input", calc)); calc();
+document.querySelectorAll("form").forEach(f => f.addEventListener("submit", async e => {
+e.preventDefault();
+const msg = f.querySelector(".msg"), box = f.elements.email, v = box.value.trim(), role = f.elements.role.value;
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = "Enter an email address we can reach you at, like you@example.com."; box.focus(); return; }
+if (!FORM_ENDPOINT) {
+location.href = "mailto:" + TO_ADDRESS + "?subject=" + encodeURIComponent("Influency beta") + "&body=" + encodeURIComponent("Please add me to the Influency beta.\n\nEmail: " + v + "\nI am a: " + role);
+msg.textContent = "Your email app should open with a message ready to send. If it doesn't, write to " + TO_ADDRESS + ".";
+return;
+}
+msg.textContent = "Sending…";
+try {
+const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ email: v, role }) });
+if (!r.ok) throw new Error(r.status);
+f.reset(); msg.textContent = "Signed. We'll write to you when the beta opens.";
+} catch (err) { msg.textContent = "That didn't go through. Write to " + TO_ADDRESS + " instead."; }
+}));
+}
+</script>
+</body>
+</html>
